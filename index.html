@@ -119,6 +119,9 @@
       <label>Logo (URL pública o archivo)</label>
       <input type="url" data-k="logoSrc" placeholder="https://www.garceslloreda.com/firmas/logo-gll.png">
       <input type="file" accept="image/*" data-file="logoSrc">
+      <label class="check"><input type="checkbox" data-k="logoAnim"> Logo con movimiento (GIF animado)</label>
+      <input type="url" data-k="logoAnimSrc" placeholder="https://.../logo-gll-animado.gif">
+      <p class="hint">Se mueve en Gmail, Hotmail, el nuevo Outlook y los celulares. Outlook de escritorio clásico muestra el logo quieto.</p>
       <p class="hint">Para que la firma se vea en Gmail, Hotmail y en el teléfono de quien la recibe, las imágenes tienen que estar en una URL pública <b>https://</b>. Sube la carpeta <code>img/</code> al sitio web y pega aquí las URLs.</p>
     </details>
 
@@ -184,8 +187,9 @@ const DEFAULTS = {
   width:'480', font:'Arial, Helvetica, sans-serif', serifName:true,
   yearsOn:true, anos:'+45',
   empresa:'Garcés Lloreda & Cía S.A.', web:'www.garceslloreda.com',
-  logoSrc:'img/logo-gll.png'
+  logoSrc:'img/logo-gll.png', logoAnim:true, logoAnimSrc:'img/logo-gll-animado.gif'
 };
+const logoUrl = () => S.logoAnim && S.logoAnimSrc ? S.logoAnimSrc : S.logoSrc;
 const STORE = 'gll-firma-v2';
 let S = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(STORE) || '{}'));
 let logoRatio = 220/112;   // alto/ancho del logo, se recalcula al cargar
@@ -221,7 +225,7 @@ function buildSignature(){
   const nameFont = S.serifName ? "Georgia, 'Times New Roman', serif" : F;
   const wa = intl(S.whatsapp), l24 = intl(S.linea24h);
   const logoW = 56, logoH = Math.round(logoW * logoRatio);
-  const logo = S.logoSrc ? `<img src="${esc(absUrl(S.logoSrc))}" width="${logoW}" height="${logoH}" alt="Garcés Lloreda" border="0" style="display:block;width:${logoW}px;height:${logoH}px;border:0;outline:none;">` : '';
+  const logo = logoUrl() ? `<img src="${esc(absUrl(logoUrl()))}" width="${logoW}" height="${logoH}" alt="Garcés Lloreda" border="0" style="display:block;width:${logoW}px;height:${logoH}px;border:0;outline:none;">` : '';
 
   const years = S.yearsOn && S.anos ? `
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:8px auto 0;">
@@ -284,7 +288,7 @@ ${esc(S.empresa)} &nbsp;·&nbsp; <a href="${esc(webUrl(S.web))}" style="color:#7
 function warnings(){
   const w = [];
   const local = s => s && !/^https:\/\//i.test(absUrl(s));
-  if(local(S.logoSrc) || (S.bannerOn && local(S.bannerSrc)))
+  if(local(logoUrl()) || (S.bannerOn && local(S.bannerSrc)))
     w.push('Las imágenes no están en una URL pública <b>https://</b>. Se ven en esta vista previa, pero <b>no le aparecerán a quien reciba el correo</b> en Gmail, Hotmail ni en el celular. Súbelas al sitio web y pega aquí sus URLs.');
   if(S.whatsapp && digits(S.whatsapp).replace(/^57/,'').length !== 10) w.push('Revisa el celular: debe tener 10 dígitos.');
   if(S.linea24h && digits(S.linea24h).replace(/^57/,'').length !== 10) w.push('Revisa la línea 24 h: debe tener 10 dígitos.');
@@ -302,17 +306,21 @@ function render(){
 function measureLogo(){
   const im = new Image();
   im.onload = () => { if(im.naturalWidth){ logoRatio = im.naturalHeight/im.naturalWidth; render(); } };
-  im.src = absUrl(S.logoSrc);
+  im.src = absUrl(logoUrl());
 }
 fields.forEach(el => el.addEventListener('input', () => {
   S[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value;
-  if(el.dataset.k==='logoSrc') measureLogo();
+  if(['logoSrc','logoAnim','logoAnimSrc'].includes(el.dataset.k)) measureLogo();
   render();
 }));
 document.querySelectorAll('[data-file]').forEach(el => el.addEventListener('change', () => {
   const f = el.files[0]; if(!f) return;
   const r = new FileReader();
-  r.onload = () => { S[el.dataset.file] = r.result; if(el.dataset.file==='logoSrc') measureLogo(); fill(); render(); };
+  r.onload = () => {
+    S[el.dataset.file] = r.result;
+    if(el.dataset.file==='logoSrc'){ S.logoAnim = false; measureLogo(); }   // logo propio subido: usar ese, no el GIF
+    fill(); render();
+  };
   r.readAsDataURL(f);
 }));
 
