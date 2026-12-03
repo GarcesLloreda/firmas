@@ -3,138 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generador de firmas · Garcés Lloreda</title>
-<style>
-  :root { --pri:#0D2B5E; --line:#d8e0ee; --bg:#eef1f6; --txt:#1f2a3c; --muted:#6b7689; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--txt); }
-  header { background:var(--pri); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:12px; }
-  header h1 { font-size:17px; margin:0; font-weight:600; }
-  header span { font-size:12px; opacity:.7; }
-  main { display:grid; grid-template-columns:minmax(320px,420px) 1fr; gap:20px; padding:20px; max-width:1300px; margin:0 auto; }
-  @media (max-width:900px){ main { grid-template-columns:1fr; } }
-  .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
-  details { border-bottom:1px solid #eef1f6; padding:6px 0 10px; }
-  details:last-child { border-bottom:0; }
-  summary { cursor:pointer; font-weight:600; font-size:14px; padding:6px 0; color:var(--pri); }
-  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
-  input[type=text], input[type=url], input[type=email], textarea, select {
-    width:100%; padding:7px 9px; border:1px solid #cdd5e3; border-radius:6px; font:inherit; font-size:13px; }
-  textarea { resize:vertical; min-height:52px; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .colors { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  input[type=color] { width:100%; height:32px; border:1px solid #cdd5e3; border-radius:6px; padding:2px; background:#fff; }
-  .check { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--txt); margin:10px 0 2px; }
-  .hint { font-size:11px; color:var(--muted); margin:4px 0 0; line-height:1.4; }
-  .preview-wrap { position:sticky; top:16px; align-self:start; }
-  .tabs { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
-  .tabs button { border:1px solid #cdd5e3; background:#fff; border-radius:16px; padding:5px 12px; font-size:12px; cursor:pointer; }
-  .tabs button.on { background:var(--pri); color:#fff; border-color:var(--pri); }
-  .stage { background:#fff; border:1px solid var(--line); border-radius:10px; padding:24px; overflow:auto; }
-  .stage.dark { background:#1e1f22; }
-  .frame { margin:0 auto; transition:width .2s; }
-  .mail-head { font-size:12px; color:#8a93a3; border-bottom:1px solid #eef1f6; padding-bottom:10px; margin-bottom:16px; }
-  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  .btn { border:0; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
-  .btn.main { background:var(--pri); color:#fff; }
-  .btn.sec { background:#fff; color:var(--pri); border:1px solid var(--pri); }
-  #status { font-size:13px; margin-top:10px; min-height:18px; }
-  .warn { background:#fff6e0; border:1px solid #f0d58a; color:#6b5210; border-radius:8px; padding:8px 12px; font-size:12px; margin-top:12px; line-height:1.45; }
-  .warn:empty { display:none; }
-  .howto { font-size:13px; line-height:1.55; }
-  .howto h3 { font-size:13px; margin:12px 0 4px; color:var(--pri); }
-  .howto ol { margin:0; padding-left:18px; }
-</style>
+<title>Mi firma de correo · Garcés Lloreda</title>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <header>
-  <h1>Generador de firmas</h1><span>Garcés Lloreda &amp; Cía S.A.</span>
+  <h1>Mi firma de correo</h1><span>Garcés Lloreda &amp; Cía S.A.</span>
 </header>
 
 <main>
-  <!-- ═════════ FORMULARIO ═════════ -->
-  <section class="panel" id="form">
-    <details open>
-      <summary>1. Datos del empleado</summary>
-      <label>Nombre completo</label><input type="text" data-k="nombre">
-      <label>Cargo</label><input type="text" data-k="cargo">
-      <label>Correo</label><input type="email" data-k="email">
-      <div class="row">
-        <div><label>PBX / teléfono fijo</label><input type="text" data-k="pbx"></div>
-        <div><label>Extensión</label><input type="text" data-k="ext"></div>
-      </div>
-      <div class="row">
-        <div><label>Celular / WhatsApp</label><input type="text" data-k="whatsapp"></div>
-        <div><label>Línea reclamos 24 h</label><input type="text" data-k="linea24h"></div>
-      </div>
-      <p class="hint">¿Algún dato está mal? Corrígelo aquí mismo: la firma se actualiza al instante y tus cambios quedan guardados en este navegador. Escribe los celulares como quieras (315 922 8805, +57…). El enlace de WhatsApp y de llamada se arma solo con el +57.</p>
-    </details>
-
-    <details>
-      <summary>2. Mensaje y banner</summary>
-      <label class="check"><input type="checkbox" data-k="msgOn"> Mostrar mensaje</label>
-      <textarea data-k="msg"></textarea>
-
-      <label class="check"><input type="checkbox" data-k="bannerOn"> Mostrar banner de campaña</label>
-      <label>Imagen del banner (URL pública o archivo)</label>
-      <input type="url" data-k="bannerSrc" placeholder="https://www.garceslloreda.com/firmas/banner-actual.jpg">
-      <input type="file" accept="image/*" data-file="bannerSrc">
-      <label>Enlace al hacer clic en el banner</label><input type="url" data-k="bannerLink">
-      <label>Texto alternativo (se ve si el correo bloquea imágenes)</label><input type="text" data-k="bannerAlt">
-      <p class="hint">Proporción recomendada 3:1 (960×320 px, JPG, menos de 80 KB).</p>
-    </details>
-
-    <details>
-      <summary>3. Diseño</summary>
-      <label>Estilo</label>
-      <select data-k="layout">
-        <option value="clasica">Clásica: columna azul con logo</option>
-        <option value="minimal">Minimal: fondo blanco y línea dorada</option>
-      </select>
-      <div class="colors">
-        <div><label>Primario</label><input type="color" data-k="cPri"></div>
-        <div><label>Secundario</label><input type="color" data-k="cSec"></div>
-        <div><label>Acento</label><input type="color" data-k="cOro"></div>
-      </div>
-      <div class="row">
-        <div><label>Ancho máximo (px)</label>
-          <select data-k="width"><option>420</option><option>460</option><option>480</option><option>520</option><option>560</option></select></div>
-        <div><label>Fuente</label>
-          <select data-k="font">
-            <option value="Arial, Helvetica, sans-serif">Arial</option>
-            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
-            <option value="Verdana, Geneva, sans-serif">Verdana</option>
-            <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
-          </select></div>
-      </div>
-      <label class="check"><input type="checkbox" data-k="serifName"> Nombre en Georgia (serif)</label>
-      <label class="check"><input type="checkbox" data-k="yearsOn"> Mostrar años de experiencia</label>
-      <input type="text" data-k="anos" style="margin-top:4px">
-    </details>
-
-    <details>
-      <summary>4. Empresa e imágenes</summary>
-      <label>Razón social</label><input type="text" data-k="empresa">
-      <label>Sitio web</label><input type="text" data-k="web">
-      <label>Logo (URL pública o archivo)</label>
-      <input type="url" data-k="logoSrc" placeholder="https://www.garceslloreda.com/firmas/logo-gll.png">
-      <input type="file" accept="image/*" data-file="logoSrc">
-      <label class="check"><input type="checkbox" data-k="logoAnim"> Logo con movimiento (GIF animado)</label>
-      <input type="url" data-k="logoAnimSrc" placeholder="https://.../logo-gll-animado.gif">
-      <p class="hint">Se mueve en Gmail, Hotmail, el nuevo Outlook y los celulares. Outlook de escritorio clásico muestra el logo quieto.</p>
-      <p class="hint">Para que la firma se vea en Gmail, Hotmail y en el teléfono de quien la recibe, las imágenes tienen que estar en una URL pública <b>https://</b>. Sube la carpeta <code>img/</code> al sitio web y pega aquí las URLs.</p>
-    </details>
-
-    <details>
-      <summary>Guardar / cargar diseño</summary>
-      <div class="actions">
-        <button class="btn sec" id="exportCfg">Exportar configuración</button>
-        <button class="btn sec" id="importCfgBtn">Importar</button>
-        <input type="file" id="importCfg" accept=".json" hidden>
-        <button class="btn sec" id="reset">Restablecer</button>
-      </div>
-      <p class="hint">Exporta el diseño de la empresa (colores, banner, logo) y compártelo para que todos usen el mismo. Los cambios quedan guardados en este navegador.</p>
-    </details>
+  <!-- ═════════ DATOS DEL EMPLEADO (lo único editable) ═════════ -->
+  <section class="panel">
+    <h2>Tus datos</h2>
+    <label>Nombre completo</label><input type="text" data-k="nombre" autocomplete="name">
+    <label>Cargo</label><input type="text" data-k="cargo">
+    <label>Correo</label><input type="email" data-k="email" autocomplete="email">
+    <div class="row">
+      <div><label>Extensión</label><input type="text" data-k="ext" inputmode="numeric"></div>
+      <div><label>Celular / WhatsApp</label><input type="text" data-k="whatsapp" inputmode="tel"></div>
+    </div>
+    <p class="hint">¿Algún dato está mal? Corrígelo aquí: la firma se actualiza al instante y queda guardada en este navegador. El celular puedes escribirlo como quieras (315 922 8805, +57…).</p>
+    <div class="lock">🔒<span>El diseño, el logo, el banner, el PBX y la línea de reclamos son oficiales de la empresa y no se pueden modificar aquí. Si ves un error en ellos, avísale al área encargada.</span></div>
   </section>
 
   <!-- ═════════ VISTA PREVIA ═════════ -->
@@ -154,18 +43,16 @@
     <div class="actions">
       <button class="btn main" id="copy">Copiar firma</button>
       <button class="btn sec" id="download">Descargar .htm (Outlook)</button>
-      <button class="btn sec" id="copyCode">Copiar código HTML</button>
       <button class="btn sec" id="myLink">Copiar mi enlace</button>
     </div>
     <div id="status"></div>
 
-    <div class="panel howto" style="margin-top:16px">
+    <div class="panel howto">
       <h3>Outlook (Windows / nuevo Outlook / Outlook web)</h3>
       <ol><li>Copiar firma → Archivo › Opciones › Correo › Firmas (o Configuración › Cuenta › Firmas).</li>
           <li>Nueva firma → pegar con Ctrl+V → Guardar.</li></ol>
       <h3>Gmail</h3>
-      <ol><li>Configuración › Ver toda la configuración › General › Firma › Crear.</li>
-          <li>Pegar con Ctrl+V. Si el logo no aparece, sus imágenes no están en una URL pública.</li></ol>
+      <ol><li>Configuración › Ver toda la configuración › General › Firma › Crear → pegar con Ctrl+V.</li></ol>
       <h3>Hotmail / Outlook.com</h3>
       <ol><li>Configuración › Correo › Redactar y responder › Firma de correo → pegar.</li></ol>
       <h3>iPhone / Android</h3>
@@ -174,221 +61,58 @@
   </section>
 </main>
 
+<script src="firma.js"></script>
 <script>
-/* ═════════ VALORES POR DEFECTO (edítalos para la empresa) ═════════ */
-const DEFAULTS = {
-  nombre:'Ivan Esteban Daza Ortega', cargo:'Asistente Automóviles',
-  email:'autos4@garceslloreda.com', pbx:'602 6650 390', ext:'116',
-  whatsapp:'315 922 8805', linea24h:'318 548 0761',
-  msgOn:true, msg:'En GARCÉS LLOREDA velamos por prestarle siempre un servicio de calidad.',
-  bannerOn:true, bannerSrc:'img/banner-actual.jpg', bannerLink:'https://www.garceslloreda.com',
-  bannerAlt:'Felices Fiestas · Garcés Lloreda, corredores de seguros',
-  layout:'clasica', cPri:'#0D2B5E', cSec:'#1A4A9F', cOro:'#C8A84B',
-  width:'480', font:'Arial, Helvetica, sans-serif', serifName:true,
-  yearsOn:true, anos:'+45',
-  empresa:'Garcés Lloreda & Cía S.A.', web:'www.garceslloreda.com',
-  logoSrc:'img/logo-gll.png', logoAnim:true, logoAnimSrc:'img/logo-gll-animado.gif'
-};
-const logoUrl = () => S.logoAnim && S.logoAnimSrc ? S.logoAnimSrc : S.logoSrc;
-const STORE = 'gll-firma-v2';
-let S = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(STORE) || '{}'));
-let logoRatio = 220/112;   // alto/ancho del logo, se recalcula al cargar
+const STORE = 'gll-firma-datos';
+localStorage.removeItem('gll-firma-v2');                 // versión anterior guardaba también el diseño
+let D = { ...GLL.DESIGN };
+let P = { ...GLL.PERSON, ...JSON.parse(localStorage.getItem(STORE) || '{}') };
 
-/* ═════════ UTILIDADES ═════════ */
-const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const digits = s => String(s||'').replace(/\D/g,'');
-function intl(n){            // número colombiano → 57XXXXXXXXXX
-  const d = digits(n); if(!d) return '';
-  return d.startsWith('57') && d.length > 10 ? d : '57' + d;
-}
-function niceCell(n){        // 3159228805 → 315 922 8805
-  const d = digits(n).replace(/^57(?=\d{10}$)/,'');
-  return d.length === 10 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}` : n;
-}
-function absUrl(src){
-  if(!src || src.startsWith('data:') || /^https?:\/\//i.test(src)) return src;
-  return new URL(src, location.href).href;
-}
-function webUrl(w){ return /^https?:\/\//i.test(w) ? w : 'https://' + w; }
-
-/* Botón compatible con Outlook escritorio: el borde y el padding van en la celda */
-function pill(href, label, color, bg){
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;border-collapse:separate;margin:0 6px 4px 0;vertical-align:middle;">
-<tr><td bgcolor="${bg}" style="border:1px solid ${color};border-radius:12px;padding:3px 10px;mso-padding-alt:3px 10px;background-color:${bg};">
-<a href="${href}" style="font-size:11px;line-height:16px;font-weight:bold;color:${color};text-decoration:none;white-space:nowrap;">${label}</a>
-</td></tr></table>`;
-}
-
-/* ═════════ FIRMA (HTML para correo: tablas + estilos en línea) ═════════ */
-function buildSignature(){
-  const F = S.font, W = parseInt(S.width,10);
-  const nameFont = S.serifName ? "Georgia, 'Times New Roman', serif" : F;
-  const wa = intl(S.whatsapp), l24 = intl(S.linea24h);
-  const logoW = 56, logoH = Math.round(logoW * logoRatio);
-  const logo = logoUrl() ? `<img src="${esc(absUrl(logoUrl()))}" width="${logoW}" height="${logoH}" alt="Garcés Lloreda" border="0" style="display:block;width:${logoW}px;height:${logoH}px;border:0;outline:none;">` : '';
-
-  const years = S.yearsOn && S.anos ? `
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:8px auto 0;">
-<tr><td width="36" height="2" bgcolor="${S.cOro}" style="width:36px;height:2px;font-size:0;line-height:0;background-color:${S.cOro};">&nbsp;</td></tr></table>
-<p style="margin:8px 0 0;font-family:Georgia,serif;font-size:17px;line-height:18px;font-weight:bold;font-style:italic;color:${S.cOro};text-align:center;">${esc(S.anos)}</p>
-<p style="margin:2px 0 0;font-family:${F};font-size:8px;line-height:11px;letter-spacing:1px;text-transform:uppercase;color:${S.layout==='clasica'?'#b9c4d8':'#7a879b'};text-align:center;">años de<br>experiencia</p>` : '';
-
-  const row = (html) => `<tr><td style="padding:2px 0;font-family:${F};font-size:12px;line-height:17px;color:${S.cPri};">${html}</td></tr>`;
-  const pbx = S.pbx ? row(`<b>PBX</b>&nbsp;<a href="tel:+57${digits(S.pbx)}${S.ext?','+digits(S.ext):''}" style="color:${S.cPri};text-decoration:none;">${esc(S.pbx)}</a>${S.ext?` &nbsp;Ext. ${esc(S.ext)}`:''}`) : '';
-  const cel = wa ? row(`<b>Cel.</b>&nbsp;<a href="tel:+${wa}" style="color:${S.cPri};text-decoration:none;">${esc(niceCell(S.whatsapp))}</a>&nbsp; ${pill('https://wa.me/'+wa,'WhatsApp','#128C4B','#ffffff')}`) : '';
-  const mail = S.email ? row(`<a href="mailto:${esc(S.email)}" style="color:${S.cSec};text-decoration:none;font-weight:bold;">${esc(S.email)}</a>`) : '';
-
-  const reclamos = l24 ? `
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">
-<tr><td style="font-family:${F};font-size:10px;line-height:14px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#B42318;padding-bottom:3px;">Atención de reclamos 24 horas</td></tr>
-<tr><td>${pill('tel:+'+l24,'&#9742;&nbsp;'+esc(niceCell(S.linea24h)),'#B42318','#FFF4F2')}</td></tr></table>` : '';
-
-  const msg = S.msgOn && S.msg ? `
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:8px;">
-<tr><td width="3" bgcolor="${S.cSec}" style="width:3px;background-color:${S.cSec};font-size:0;line-height:0;">&nbsp;</td>
-<td bgcolor="#F0F4FB" style="background-color:#F0F4FB;padding:6px 10px;font-family:${F};font-size:11px;line-height:15px;font-style:italic;color:#2C3E50;">${esc(S.msg)}</td></tr></table>` : '';
-
-  const info = `
-<p style="margin:0;font-family:${nameFont};font-size:16px;line-height:20px;font-weight:bold;color:${S.cPri};">${esc(S.nombre)}</p>
-<p style="margin:2px 0 0;font-family:${F};font-size:10px;line-height:14px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:${S.cSec};">${esc(S.cargo)}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 6px;">
-<tr><td width="110" height="2" bgcolor="${S.cPri}" style="width:110px;height:2px;font-size:0;line-height:0;background-color:${S.cPri};">&nbsp;</td>
-<td width="30" height="2" bgcolor="${S.cOro}" style="width:30px;height:2px;font-size:0;line-height:0;background-color:${S.cOro};">&nbsp;</td></tr></table>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0">${pbx}${cel}${mail}</table>
-${reclamos}${msg}`;
-
-  let side;
-  if(S.layout === 'clasica'){
-    side = `<td width="92" valign="top" bgcolor="${S.cPri}" style="width:92px;background-color:${S.cPri};padding:14px 8px;text-align:center;vertical-align:top;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;"><tr><td bgcolor="#ffffff" style="background-color:#ffffff;border-radius:6px;padding:6px;">${logo}</td></tr></table>${years}</td>`;
-  } else {
-    side = `<td width="80" valign="top" style="width:80px;padding:14px 10px 14px 4px;text-align:center;vertical-align:top;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;"><tr><td>${logo}</td></tr></table>${years}</td>
-<td width="2" bgcolor="${S.cOro}" style="width:2px;background-color:${S.cOro};font-size:0;line-height:0;">&nbsp;</td>`;
-  }
-
-  const banner = S.bannerOn && S.bannerSrc ? `
-<tr><td style="padding-top:8px;">
-<a href="${esc(webUrl(S.bannerLink||S.web))}" style="text-decoration:none;"><img src="${esc(absUrl(S.bannerSrc))}" width="${W}" alt="${esc(S.bannerAlt)}" border="0" style="display:block;width:100%;max-width:${W}px;height:auto;border:0;outline:none;border-radius:6px;font-family:${F};font-size:12px;color:${S.cPri};"></a>
-</td></tr>` : '';
-
-  const border = S.layout === 'clasica' ? `border:1px solid #D8E0EE;` : '';
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${W}" style="width:100%;max-width:${W}px;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
-<tr><td style="${border}">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-collapse:collapse;background-color:#ffffff;" bgcolor="#ffffff">
-<tr>${side}
-<td valign="top" style="padding:14px 14px 12px 14px;vertical-align:top;">${info}</td></tr>
-<tr><td colspan="${S.layout==='clasica'?2:3}" bgcolor="#F5F7FB" style="background-color:#F5F7FB;border-top:1px solid #DCE3EF;padding:5px 12px;font-family:${F};font-size:10px;line-height:14px;color:#7A879B;text-align:center;">
-${esc(S.empresa)} &nbsp;·&nbsp; <a href="${esc(webUrl(S.web))}" style="color:#7A879B;text-decoration:none;">${esc(S.web)}</a></td></tr>
-</table></td></tr>${banner}
-</table>`;
-}
-
-/* ═════════ AVISOS ═════════ */
-function warnings(){
-  const w = [];
-  const local = s => s && !/^https:\/\//i.test(absUrl(s));
-  if(local(logoUrl()) || (S.bannerOn && local(S.bannerSrc)))
-    w.push('Las imágenes no están en una URL pública <b>https://</b>. Se ven en esta vista previa, pero <b>no le aparecerán a quien reciba el correo</b> en Gmail, Hotmail ni en el celular. Súbelas al sitio web y pega aquí sus URLs.');
-  if(S.whatsapp && digits(S.whatsapp).replace(/^57/,'').length !== 10) w.push('Revisa el celular: debe tener 10 dígitos.');
-  if(S.linea24h && digits(S.linea24h).replace(/^57/,'').length !== 10) w.push('Revisa la línea 24 h: debe tener 10 dígitos.');
-  return w.map(x=>'• '+x).join('<br>');
-}
-
-/* ═════════ ENLACE FORMULARIO ↔ ESTADO ═════════ */
-const fields = document.querySelectorAll('[data-k]');
-function fill(){ fields.forEach(el => el.type==='checkbox' ? el.checked = !!S[el.dataset.k] : el.value = (S[el.dataset.k]?.startsWith?.('data:') ? '' : S[el.dataset.k])); }
-function render(){
-  document.getElementById('sig').innerHTML = buildSignature();
-  document.getElementById('warn').innerHTML = warnings();
-  try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){ /* imagen subida muy grande */ }
-}
-function measureLogo(){
-  const im = new Image();
-  im.onload = () => { if(im.naturalWidth){ logoRatio = im.naturalHeight/im.naturalWidth; render(); } };
-  im.src = absUrl(logoUrl());
-}
-fields.forEach(el => el.addEventListener('input', () => {
-  S[el.dataset.k] = el.type==='checkbox' ? el.checked : el.value;
-  if(['logoSrc','logoAnim','logoAnimSrc'].includes(el.dataset.k)) measureLogo();
-  render();
-}));
-document.querySelectorAll('[data-file]').forEach(el => el.addEventListener('change', () => {
-  const f = el.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    S[el.dataset.file] = r.result;
-    if(el.dataset.file==='logoSrc'){ S.logoAnim = false; measureLogo(); }   // logo propio subido: usar ese, no el GIF
-    fill(); render();
-  };
-  r.readAsDataURL(f);
-}));
-
-/* Vista previa: escritorio / celular / oscuro */
-document.querySelectorAll('#vw button').forEach(b => b.addEventListener('click', () => {
-  if(b.dataset.dark){ b.classList.toggle('on'); document.getElementById('stage').classList.toggle('dark'); return; }
-  document.querySelectorAll('#vw button[data-w]').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); document.getElementById('frame').style.width = b.dataset.w;
-}));
-
-/* ═════════ ACCIONES ═════════ */
-const status = (t, ok=true) => { const s=document.getElementById('status'); s.style.color = ok?'#1a7a3c':'#B42318'; s.innerHTML=t; setTimeout(()=>s.innerHTML='',6000); };
-const fileName = () => 'firma_' + S.nombre.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
-
-document.getElementById('copy').onclick = async () => {
-  const html = buildSignature();
-  try {
-    await navigator.clipboard.write([new ClipboardItem({
-      'text/html': new Blob([html],{type:'text/html'}),
-      'text/plain': new Blob([document.getElementById('sig').innerText],{type:'text/plain'})
-    })]);
-  } catch(e){
-    const r = document.createRange(); r.selectNode(document.getElementById('sig'));
-    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges();
-  }
-  status('✅ Firma copiada. Pégala con <b>Ctrl+V</b> en la configuración de firmas de tu correo.');
-};
-document.getElementById('copyCode').onclick = async () => {
-  await navigator.clipboard.writeText(buildSignature()); status('✅ Código HTML copiado.');
-};
-document.getElementById('download').onclick = () => {
-  const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${esc(S.nombre)}</title></head><body style="margin:0;">${buildSignature()}</body></html>`;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([doc],{type:'text/html'})); a.download = fileName() + '.htm'; a.click();
-  status('Archivo descargado. En Outlook clásico puedes copiarlo a <code>%APPDATA%\\Microsoft\\Signatures</code>.');
-};
-document.getElementById('exportCfg').onclick = () => {
-  const cfg = {...S}; ['nombre','cargo','email','ext','whatsapp'].forEach(k=>delete cfg[k]);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'})); a.download='diseno_firma_gll.json'; a.click();
-};
-document.getElementById('importCfgBtn').onclick = () => document.getElementById('importCfg').click();
-document.getElementById('importCfg').onchange = e => {
-  const f = e.target.files[0]; if(!f) return;
-  f.text().then(t => { try { Object.assign(S, JSON.parse(t)); fill(); measureLogo(); render(); status('Diseño importado.'); } catch(_){ status('El archivo no es válido.', false); } });
-};
-document.getElementById('reset').onclick = () => { S = {...DEFAULTS}; fill(); measureLogo(); render(); };
-
-/* Rellenar desde el enlace personal: index.html?n=Ana%20Pérez&c=Asesora&e=ana@...
-   Claves cortas para que el enlace no supere 255 caracteres (límite de HIPERVINCULO en Excel). */
-const ALIAS = { n:'nombre', c:'cargo', e:'email', p:'pbx', x:'ext', w:'whatsapp', l:'linea24h' };
+/* Enlace personal (Excel): ?n=Ana%20Pérez&c=Asesora&e=...  */
 const params = new URLSearchParams(location.search);
 if([...params.keys()].length){
-  S = {...DEFAULTS};                       // enlace nuevo = parte del diseño oficial
-  params.forEach((v,k) => { k = ALIAS[k] || k; if(k in DEFAULTS) S[k] = v; });
-  history.replaceState(null, '', location.pathname);   // quita los datos de la barra: al recargar se conservan las correcciones
+  P = { ...GLL.PERSON };
+  params.forEach((v,k) => { k = GLL.ALIAS[k]; if(k) P[k] = v; });
+  history.replaceState(null, '', location.pathname);     // al recargar se conservan las correcciones
 }
 
-/* Enlace personal con los datos actuales (para guardarlo o reenviarlo) */
-document.getElementById('myLink').onclick = async () => {
+const fields = document.querySelectorAll('[data-k]');
+const $ = id => document.getElementById(id);
+const status = (t, ok=true) => { const s=$('status'); s.style.color = ok?'#1a7a3c':'#B42318'; s.innerHTML=t; setTimeout(()=>s.innerHTML='',6000); };
+
+function render(){
+  $('sig').innerHTML = GLL.build(D, P);
+  $('warn').innerHTML = GLL.phoneWarnings(P).map(x=>'• '+x).join('<br>');
+  localStorage.setItem(STORE, JSON.stringify(P));
+}
+fields.forEach(el => { el.value = P[el.dataset.k] || ''; el.addEventListener('input', () => { P[el.dataset.k] = el.value.trim(); render(); }); });
+
+document.querySelectorAll('#vw button').forEach(b => b.addEventListener('click', () => {
+  if(b.dataset.dark){ b.classList.toggle('on'); $('stage').classList.toggle('dark'); return; }
+  document.querySelectorAll('#vw button[data-w]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('frame').style.width = b.dataset.w;
+}));
+
+$('copy').onclick = async () => {
+  if(!P.nombre || !P.email) return status('Completa al menos tu nombre y tu correo.', false);
+  await GLL.copyRich(GLL.build(D, P), $('sig'));
+  status('✅ Firma copiada. Pégala con <b>Ctrl+V</b> en la configuración de firmas de tu correo.');
+};
+$('download').onclick = () => {
+  const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${GLL.esc(P.nombre)}</title></head><body style="margin:0;">${GLL.build(D, P)}</body></html>`;
+  GLL.download('firma_' + GLL.slugName(P.nombre) + '.htm', doc, 'text/html');
+  status('Archivo descargado. En Outlook clásico puedes copiarlo a <code>%APPDATA%\\Microsoft\\Signatures</code>.');
+};
+$('myLink').onclick = async () => {
   const q = new URLSearchParams();
-  Object.entries(ALIAS).forEach(([a,k]) => { if(S[k] && S[k] !== DEFAULTS[k]) q.set(a, S[k]); });
-  const url = location.origin + location.pathname + '?' + q.toString().replace(/\+/g,'%20');
-  await navigator.clipboard.writeText(url);
+  Object.entries(GLL.ALIAS).forEach(([a,k]) => { if(P[k]) q.set(a, P[k]); });
+  await navigator.clipboard.writeText(location.origin + location.pathname + '?' + q.toString().replace(/\+/g,'%20'));
   status('✅ Enlace personal copiado. Guárdalo para volver a abrir tu firma con estos datos.');
 };
 
-fill(); measureLogo(); render();
+/* Diseño oficial publicado por el área encargada */
+render();
+GLL.loadDesign('diseno.json').then(r => { D = r.design; render(); if(!r.ok) console.warn('No se pudo leer diseno.json; se usa el diseño de respaldo.'); });
 </script>
 </body>
 </html>
