@@ -19,7 +19,7 @@
   "logoAnim": true,
   "logoAnimSrc": "https://garceslloreda.github.io/firmas/img/logo-gll-animado.gif",
   "logoAnimRatio": 2.0536,
-  "bannerOn": true,
+  "bannerOn": false,
   "bannerSrc": "https://garceslloreda.github.io/firmas/img/banner-actual.jpg",
   "bannerLink": "https://www.garceslloreda.com",
   "bannerAlt": "Felices Fiestas · Garcés Lloreda, corredores de seguros"
